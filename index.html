@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azizbek & Sevinchxon — To'y Taklifnomasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6820;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --cream: #f5f0e8;
+    --cream2: #ede6d6;
+    --text-light: #e8d9b5;
+    --text-muted: #999;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--dark);
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+ 
+  /* NAV DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.3);
+    border: 1px solid rgba(201,168,76,0.5);
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .nav-dot.active { background: var(--gold); transform: scale(1.4); }
+ 
+  /* LANG BAR */
+  .lang-bar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+  }
+  .lang-pill {
+    background: rgba(0,0,0,0.6);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    color: var(--text-muted);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .lang-pill.active { border-color: var(--gold); color: var(--gold); }
+ 
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  /* ORNAMENT LINE */
+  .orn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--gold);
+    font-size: 13px;
+    margin: 0.8rem 0;
+    width: 100%;
+    max-width: 360px;
+  }
+  .orn::before, .orn::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+ 
+  /* ======== PAGE 1 – COVER ======== */
+  #cover {
+    background: var(--dark);
+    text-align: center;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 30% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cover-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .cover-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+  .cover-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin: 1rem 0;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .arabic-text {
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 2;
+    margin: 0.5rem 0;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+  .quran-quote {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-light);
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+  }
+  .quran-ref {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+  .open-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 2.5rem;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s;
+    opacity: 0;
+    animation: fadeUp 1s 1.6s forwards;
+    text-decoration: none;
+  }
+  .open-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+  .lock-circle {
+    width: 38px; height: 38px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+ 
+  /* ======== PAGE 2 – WELCOME ======== */
+  #welcome {
+    background: var(--dark2);
+    text-align: center;
+  }
+  #welcome::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .welcome-sub {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .biz-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 15vw, 6rem);
+    font-style: italic;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1;
+    margin: 0.5rem 0;
+  }
+  .welcome-msg {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(232,217,181,0.7);
+    max-width: 300px;
+    line-height: 1.8;
+    margin-top: 0.5rem;
+  }
+  .heart-outline {
+    font-size: 2rem;
+    color: rgba(201,168,76,0.4);
+    margin-top: 1.5rem;
+  }
+ 
+  /* ======== PAGE 3 – COUNTDOWN ======== */
+  #countdown {
+    background: var(--cream);
+    color: #2a2a2a;
+    text-align: center;
+  }
+  #countdown .orn { color: #8a6820; }
+  #countdown .orn::before, #countdown .orn::after { background: linear-gradient(90deg, transparent, #8a6820, transparent); }
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #8a6820;
+    margin-bottom: 0.3rem;
+  }
+  .big-date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    color: #1a1a1a;
+    letter-spacing: 6px;
+  }
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+    margin: 1.2rem auto;
+  }
+  .cd-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1rem 0.4rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  .cd-lbl {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: 6px;
+  }
+  /* Calendar */
+  .cal-wrap {
+    width: 100%;
+    max-width: 340px;
+    margin: 0.5rem auto 0;
+  }
+  .cal-month {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8a6820;
+    margin-bottom: 0.5rem;
+  }
+  .cal-grid2 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+  }
+  .cal-h { font-size: 10px; color: #aaa; text-align: center; padding: 3px; }
+  .cal-d {
+    font-size: 13px;
+    text-align: center;
+    padding: 5px 2px;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    color: #333;
+  }
+  .cal-d.today {
+    background: var(--gold);
+    color: #fff;
+    font-weight: 600;
+  }
+ 
+  /* ======== PAGE 4 – PROGRAM ======== */
+  #program {
+    background: var(--cream2);
+    color: #2a2a2a;
+    text-align: center;
+  }
+  #program .orn { color: #8a6820; }
+  #program .orn::before, #program .orn::after { background: linear-gradient(90deg, transparent, #8a6820, transparent); }
+  .t-list {
+    width: 100%;
+    max-width: 340px;
+    margin: 1rem auto 0;
+  }
+  .t-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 1rem 0;
+    border-bottom: 0.5px solid rgba(138,104,32,0.2);
+    text-align: left;
+  }
+  .t-row:last-child { border-bottom: none; }
+  .t-ico {
+    width: 46px; height: 46px;
+    border: 0.5px solid rgba(138,104,32,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    color: #8a6820;
+    background: rgba(201,168,76,0.08);
+  }
+  .t-time-txt {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #1a1a1a;
+  }
+  .t-name-txt {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 2px;
+  }
+ 
+  /* ======== PAGE 5 – LOCATION ======== */
+  #location {
+    background: var(--dark3);
+    text-align: center;
+  }
+  #location::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .loc-tag {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid rgba(201,168,76,0.4);
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .loc-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .loc-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0.8rem 0;
+  }
+  .map-placeholder {
+    width: 100%;
+    max-width: 340px;
+    height: 160px;
+    background: #222;
+    border-radius: 12px;
+    margin: 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid rgba(201,168,76,0.2);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .map-placeholder span { font-size: 1.5rem; }
+  .loc-card2 {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .loc-rest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+  }
+  .loc-address {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    justify-content: center;
+    line-height: 1.6;
+  }
+  .map-link-btn {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 0.5px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    padding: 0.8rem;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 8px;
+    text-decoration: none;
+    text-align: center;
+  }
+  .map-link-btn:hover { background: var(--gold); color: var(--dark); }
+  .xush-kelibsiz {
+    font-style: italic;
+    color: rgba(201,168,76,0.6);
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+  }
+ 
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+ 
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+  }
+  .scroll-hint span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+  }
+  .scroll-arrow {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+ 
+  /* RESPONSIVE */
+  @media (max-width: 400px) {
+    .cd-num { font-size: 1.8rem; }
+    .cd-lbl { font-size: 8px; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <div class="nav-dot active" onclick="scrollTo('#cover')"></div>
+  <div class="nav-dot" onclick="scrollTo('#welcome')"></div>
+  <div class="nav-dot" onclick="scrollTo('#countdown')"></div>
+  <div class="nav-dot" onclick="scrollTo('#program')"></div>
+  <div class="nav-dot" onclick="scrollTo('#location')"></div>
+</div>
+ 
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="lang-pill" onclick="setLang('ru')">RU</div>
+  <div class="lang-pill" onclick="setLang('en')">EN</div>
+  <div class="lang-pill active" onclick="setLang('uz')">UZ</div>
+  <div class="lang-pill" onclick="setLang('cy')">Ў3</div>
+</div>
+ 
+<!-- ===== SECTION 1: COVER ===== -->
+<section id="cover">
+  <div class="cover-tag" data-i18n="cover_tag">Sizga taklifnoma keldi</div>
+  <div class="orn" style="opacity:0;animation:fadeUp 1s 0.5s forwards">—</div>
+  <div class="cover-names">Azizbek &amp; Sevinchxon</div>
+  <div class="cover-date">26 • 07 • 2026</div>
+  <div class="arabic-text">وَأَلَّفَ بَيْنَ قُلُوبِهِمْ</div>
+  <div class="quran-quote" data-i18n="quran_quote">"Va U ularning qalblarini birlashtirdi"</div>
+  <div class="quran-ref">Al-Anfol, 63</div>
+  <div class="orn" style="opacity:0;animation:fadeUp 1s 1.2s forwards">♡</div>
+  <a href="#welcome" class="open-btn">
+    <div class="lock-circle">🔒</div>
+    <span data-i18n="open_btn">Ochish</span>
+    <span>→</span>
+  </a>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+ 
+<!-- ===== SECTION 2: WELCOME ===== -->
+<section id="welcome">
+  <div class="welcome-sub reveal" data-i18n="dear_guests">Qadrli azizlarimiz!</div>
+  <div class="biz-big reveal" data-i18n="we_word">Biz</div>
+  <div class="orn reveal" style="color:rgba(201,168,76,0.5)">—</div>
+  <div class="welcome-msg reveal" data-i18n="welcome_msg">Sizlarni to'yimizga taklif etishdan juda xursandmiz</div>
+  <div class="heart-outline reveal">♡</div>
+</section>
+ 
+<!-- ===== SECTION 3: COUNTDOWN ===== -->
+<section id="countdown">
+  <div class="sec-label reveal" data-i18n="date_label">Sana</div>
+  <div class="big-date reveal">26 &nbsp; 07 &nbsp; 2026</div>
+  <div class="orn reveal"><span>♡</span></div>
+  <div class="sec-label reveal" style="margin-top:0.3rem" data-i18n="time_left">To'ygacha qolgan vaqt</div>
+  <div class="cd-grid reveal">
+    <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl" data-i18n="days">Kun</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl" data-i18n="hours">Soat</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl" data-i18n="mins">Daqiqa</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl" data-i18n="secs">Soniya</div></div>
+  </div>
+  <div class="cal-wrap reveal">
+    <div class="cal-month" data-i18n="month_name">Iyul 2026</div>
+    <div class="cal-grid2" id="cal"></div>
+  </div>
+</section>
+ 
+<!-- ===== SECTION 4: PROGRAM ===== -->
+<section id="program">
+  <div class="sec-label reveal" style="color:#8a6820" data-i18n="program_label">Dastur</div>
+  <div class="orn reveal"><span>✦</span></div>
+  <div class="t-list">
+    <div class="t-row reveal">
+      <div class="t-ico">🍸</div>
+      <div><div class="t-time-txt">18:00</div><div class="t-name-txt" data-i18n="p1">Mehmonlar yig'ilishi</div></div>
+    </div>
+    <div class="t-row reveal">
+      <div class="t-ico">💍</div>
+      <div><div class="t-time-txt">19:00</div><div class="t-name-txt" data-i18n="p2">Marosim</div></div>
+    </div>
+    <div class="t-row reveal">
+      <div class="t-ico">🍽️</div>
+      <div><div class="t-time-txt">20:00</div><div class="t-name-txt" data-i18n="p3">Bayram dasturxoni</div></div>
+    </div>
+    <div class="t-row reveal">
+      <div class="t-ico">✨</div>
+      <div><div class="t-time-txt">23:00</div><div class="t-name-txt" data-i18n="p4">Yakun</div></div>
+    </div>
+  </div>
+  <div class="heart-outline reveal" style="color:rgba(138,104,32,0.4);margin-top:1.5rem">♡</div>
+</section>
+ 
+<!-- ===== SECTION 5: LOCATION ===== -->
+<section id="location">
+  <div class="loc-tag reveal">✦ Location ✦</div>
+  <div class="loc-headline reveal" data-i18n="loc_headline">O'TKAZILISH<br>JOYI</div>
+  <div class="loc-sub reveal">Where Love Meets Elegance</div>
+  <div class="orn reveal"><span>♡</span></div>
+  <div class="map-placeholder reveal" style="padding:0;overflow:hidden;border-radius:12px;border:1px solid rgba(201,168,76,0.3);">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.1!2d69.2477549!3d41.2449506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae61efa637951f%3A0xc5321459ec908d77!2sShodiyona!5e0!3m2!1suz!2suz!4v1" width="100%" height="220" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+  <div class="loc-card2 reveal">
+    <div class="loc-rest-name">"Shodiyona" restorani</div>
+    <div class="loc-address">
+      <span>📍</span>
+      <span id="addr" data-i18n="addr_text">Yusupov ko'chasi, Toshkent</span>
+    </div>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/66VX%2BX4J+%D0%A8%D0%BE%D0%B4%D0%B8%D1%91%D0%BD%D0%B0+%D1%82%D1%83%D0%B9%D1%85%D0%BE%D0%BD%D0%B0,+Yusupov+St,+Tashkent,+%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD/@41.2449506,69.2477549,17z" target="_blank">📍 <span data-i18n="google_map">Google Xaritasi</span></a>
+    <a class="map-link-btn" href="https://yandex.com/maps/?ll=69.2477549,41.2449506&z=17&pt=69.2477549,41.2449506" target="_blank">🌐 <span data-i18n="yandex_map">Yandex Xaritasi</span></a>
+  </div>
+  <div class="xush-kelibsiz reveal" data-i18n="welcome_bottom">♡ Xush kelibsiz ♡</div>
+</section>
+ 
+<script>
+  // ===== TRANSLATIONS =====
+  const i18n = {
+    uz: {
+      cover_tag: 'Sizga taklifnoma keldi',
+      quran_quote: '"Va U ularning qalblarini birlashtirdi"',
+      open_btn: 'Ochish',
+      dear_guests: 'Qadrli azizlarimiz!',
+      we_word: 'Biz',
+      welcome_msg: "Sizlarni to'yimizga taklif etishdan juda xursandmiz",
+      date_label: 'Sana',
+      time_left: "To'ygacha qolgan vaqt",
+      days: 'Kun', hours: 'Soat', mins: 'Daqiqa', secs: 'Soniya',
+      month_name: 'Iyul 2026',
+      cal_days: ['Du','Se','Ch','Pa','Ju','Sh','Ya'],
+      program_label: 'Dastur',
+      p1: "Mehmonlar yig'ilishi", p2: 'Marosim', p3: 'Bayram dasturxoni', p4: 'Yakun',
+      loc_headline: "O'TKAZILISH<br>JOYI",
+      map_soon: "XARITA QO'SHILADI",
+      addr_text: "Yusupov ko'chasi, Toshkent",
+      google_map: 'Google Xaritasi', yandex_map: 'Yandex Xaritasi',
+      welcome_bottom: '♡ Xush kelibsiz ♡'
+    },
+    cy: {
+      cover_tag: 'Сизга таклифнома келди',
+      quran_quote: '"Ва У уларнинг қалбларини бирлаштирди"',
+      open_btn: 'Очиш',
+      dear_guests: 'Қадрли азизларимиз!',
+      we_word: 'Биз',
+      welcome_msg: 'Сизларни тўйимизга таклиф этишдан жуда хурсандмиз',
+      date_label: 'Сана',
+      time_left: 'Тўйгача қолган вақт',
+      days: 'Кун', hours: 'Соат', mins: 'Дақиқа', secs: 'Сония',
+      month_name: 'Июл 2026',
+      cal_days: ['Ду','Се','Ча','Па','Жу','Ша','Як'],
+      program_label: 'Дастур',
+      p1: 'Меҳмонлар йиғилиши', p2: 'Маросим', p3: 'Байрам дастурхони', p4: 'Якун',
+      loc_headline: 'ЎТКАЗИЛИШ<br>ЖОЙИ',
+      map_soon: 'ХАРИТА ҚЎШИЛАДИ',
+      addr_text: 'Юсупов кўчаси, Тошкент',
+      google_map: 'Google Харитаси', yandex_map: 'Яндекс Харитаси',
+      welcome_bottom: '♡ Хуш келибсиз ♡'
+    },
+    ru: {
+      cover_tag: 'Вам пришло приглашение',
+      quran_quote: '"И Он соединил их сердца"',
+      open_btn: 'Открыть',
+      dear_guests: 'Дорогие друзья!',
+      we_word: 'Мы',
+      welcome_msg: 'С радостью приглашаем вас на нашу свадьбу',
+      date_label: 'Дата',
+      time_left: 'До свадьбы осталось',
+      days: 'Дней', hours: 'Часов', mins: 'Минут', secs: 'Секунд',
+      month_name: 'Июль 2026',
+      cal_days: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+      program_label: 'Программа',
+      p1: 'Сбор гостей', p2: 'Церемония', p3: 'Праздничный стол', p4: 'Завершение',
+      loc_headline: 'МЕСТО<br>ПРОВЕДЕНИЯ',
+      map_soon: 'КАРТА БУДЕТ ДОБАВЛЕНА',
+      addr_text: 'Улица Юсупова, Ташкент',
+      google_map: 'Google Карты', yandex_map: 'Яндекс Карты',
+      welcome_bottom: '♡ Добро пожаловать ♡'
+    },
+    en: {
+      cover_tag: 'You are invited',
+      quran_quote: '"And He united their hearts"',
+      open_btn: 'Open',
+      dear_guests: 'Dear beloved ones!',
+      we_word: 'We',
+      welcome_msg: 'Are delighted to invite you to our wedding',
+      date_label: 'Date',
+      time_left: 'Time until the wedding',
+      days: 'Days', hours: 'Hours', mins: 'Minutes', secs: 'Seconds',
+      month_name: 'July 2026',
+      cal_days: ['Mo','Tu','We','Th','Fr','Sa','Su'],
+      program_label: 'Program',
+      p1: 'Guests Arrival', p2: 'Ceremony', p3: 'Celebration Dinner', p4: 'Farewell',
+      loc_headline: 'VENUE',
+      map_soon: 'MAP COMING SOON',
+      addr_text: 'Yusupov Street, Tashkent',
+      google_map: 'Google Maps', yandex_map: 'Yandex Maps',
+      welcome_bottom: '♡ Welcome ♡'
+    }
+  };
+ 
+  let currentLang = 'uz';
+ 
+  function setLang(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+ 
+    // Update lang pills
+    document.querySelectorAll('.lang-pill').forEach(p => p.classList.remove('active'));
+    const pillMap = { uz: 2, ru: 0, en: 1, cy: 3 };
+    document.querySelectorAll('.lang-pill')[pillMap[lang]].classList.add('active');
+ 
+    // Update all data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+ 
+    // Rebuild calendar with correct day names
+    rebuildCalendar(t.cal_days);
+  }
+ 
+  function rebuildCalendar(dayNames) {
+    const cal = document.getElementById('cal');
+    cal.innerHTML = '';
+    dayNames.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-h';
+      el.textContent = d;
+      cal.appendChild(el);
+    });
+    const firstDay = new Date(2026, 6, 1).getDay();
+    const offset = firstDay === 0 ? 6 : firstDay - 1;
+    for (let i = 0; i < offset; i++) cal.appendChild(document.createElement('div'));
+    for (let i = 1; i <= 31; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-d' + (i === 26 ? ' today' : '');
+      el.textContent = i;
+      cal.appendChild(el);
+    }
+  }
+ 
+  // SMOOTH SCROLL
+  function scrollTo(id) {
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+ 
+  // NAV DOTS ACTIVE
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = Array.from(sections).indexOf(e.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => observer.observe(s));
+ 
+  // REVEAL ON SCROLL
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObs.observe(el));
+ 
+  // COUNTDOWN
+  const target = new Date('2026-07-26T18:00:00');
+  function updateCD() {
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '0');
+      return;
+    }
+    document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cd-h').textContent = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById('cd-m').textContent = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-s').textContent = Math.floor((diff % 60000) / 1000);
+  }
+  updateCD();
+  setInterval(updateCD, 1000);
+ 
+  // Initial calendar build
+  rebuildCalendar(i18n.uz.cal_days);
+</script>
+</body>
+</html>
+ 
